@@ -141,7 +141,7 @@ The T4 figures are batch throughput, not single-request latency; the judge laten
 ## Limitations
 
 - **Small, reused test set.** 363 rows with 170 errors (98 natural): intervals are about ±0.05, the set was used to choose among model runs, and the shipped thresholds come from the same rows. On this 363-row test set, the difference from GPT-5-mini is within the confidence interval (paired 95% CI includes zero); a larger test set would be needed to confirm the gap.
-- **It misses most errors at strict settings**: recall 0.33 at a 10% false-alarm rate, where the GPT-5-mini judge reaches 0.47. It is a triage signal, not a gate.
+- **Recall depends on the threshold**: 0.49 at the default threshold (20% of correct calls flagged) and 0.33 at a 10% false-alarm rate (GPT-5-mini judge: 0.47). Use it to prioritize calls for review, not as the only safeguard.
 - **Shortcuts and brittleness.** Length and tool name alone give AUROC 0.675 and 0.716; induced runs have a signature the model can learn; a few hand-made probes showed scores that change with phrasing (0.02 against 0.88 for the same call) and a clear policy violation that was not flagged.
 - **One kind of agent.** Customer-service dialogue in three τ²-bench domains plus BFCL; nothing is known about other tools or domains.
 - **Labels.** One reviewer under a written guide, not adjudicated; the Class 7 sub-reasons are mostly heuristic tags.

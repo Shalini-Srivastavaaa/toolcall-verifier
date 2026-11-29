@@ -18,7 +18,7 @@ short_description: Would this agent tool call be wrong? A ModernBERT verifier.
 
 Scores whether a customer-service agent's proposed tool call is incorrect, before it runs, with the ModernBERT v3b verifier (149M parameters, Apache-2.0). It shows twelve real, human-labeled test calls (tau2-bench retail, airline, telecom), the score, the decision at the 10% false-alarm threshold, the policy text the model saw, and the human label; the conversation and the call can be edited.
 
-**It is a research demo with real limits, listed at the top of the app:** the examples are curated (6 catches, 3 misses, 3 correct calls), the model catches about one error in three at this threshold, the threshold is set on the same 363 test rows that chose the model, the test set is small, and scores react to phrasing.
+**It is a research demo with real limits, listed at the top of the app:** the examples are curated (6 catches, 3 misses, 3 correct calls), recall at this threshold is 0.33 (10% false alarms), the threshold is set on the same 363 test rows that chose the model, the test set is small, and scores react to phrasing.
 
 - Model: the Hub repository named in `MODEL_REPO` (default `ShaliniSrivastava/toolcall-verifier-modernbert-v3b`; set the variable in the Space settings or edit the default in `app.py`).
 - Files: `app.py`, `predict.py` and `data/` (the inference code and the policy text, identical to the code repository), `examples.json` (the 12 rows, built by `scripts/build_space.py` from the public test set).

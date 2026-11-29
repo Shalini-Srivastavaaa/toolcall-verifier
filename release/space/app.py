@@ -26,7 +26,7 @@ OPERATING = {"fa10 (10% of correct test calls flagged; the demo default)": "fa10
 LIMITATIONS = """
 **Read this before drawing conclusions from any single score.**
 
-- **The twelve examples are curated, not typical.** They are real test rows: 6 errors the model catches, 3 it misses and 3 correct calls (one of them wrongly flagged). **At the setting used here the model catches about one error in three** (recall 0.33 at a 10% false-alarm rate on the 363-row test set), so in real use most errors would pass.
+- **The twelve examples are curated, not typical.** They are real test rows: 6 errors the model catches, 3 it misses and 3 correct calls (one of them wrongly flagged). **At the setting used here, recall is 0.33 at a 10% false-alarm rate** on the 363-row test set, so the score should not be the only safeguard.
 - **The threshold is in-sample.** The 10% false-alarm threshold (0.731) was set on the same 363 test rows that were also used to choose the model. On other traffic the share of correct calls flagged will differ.
 - **Small test set.** 363 rows, 170 errors (98 natural). AUROC 0.771 (95% interval 0.720-0.818). On this 363-row test set, the difference from GPT-5-mini is within the confidence interval (paired 95% CI includes zero); a larger test set would be needed to confirm the gap. At a 10% false-alarm rate the GPT-5-mini judge finds 47% of the errors against 33% for this model.
 - **Brittleness (hand-made probes, anecdotal).** The same correct cancellation scored 0.02 with an explicit confirmation of order ID and reason, 0.88 with a bare "Yes.", and 0.9999 with a 3-character order ID; cancelling a *delivered* order (a clear policy violation) scored 0.015 and was not flagged.

@@ -33,7 +33,7 @@ model-index:
 
 A 149M-parameter classifier that reads a conversation between a user and a customer-service agent plus **one proposed tool call** and returns the probability that the call is **incorrect**, before the call is executed. It is `answerdotai/ModernBERT-base` fine-tuned on the data described below ([decision log](https://github.com/Shalini-Srivastavaaa/toolcall-verifier/blob/main/docs/decision_log.md) D-022 to D-029; project writeup in [`docs/writeup.md`](https://github.com/Shalini-Srivastavaaa/toolcall-verifier/blob/main/docs/writeup.md)).
 
-**Summary.** A ~150M-parameter model that runs on a laptop CPU in about 0.7 s (GPT-5-mini: 3.9 s), at no API cost per call and with conversations that never leave your machine, matches or exceeds GPT-5-mini at catching real agent mistakes (AUROC 0.771 vs 0.719) and significantly beats GPT-5-nano (0.619) and the length shortcut (0.675). On the 363 human-reviewed real test calls the model has AUROC 0.771 (0.720-0.818); at the setting that flags 10% of correct calls it catches 33% of the errors, at the setting that flags 5% it catches 23%. It is a triage signal, not a gate that stops most errors.
+**Summary.** A ~150M-parameter model that runs on a laptop CPU in about 0.7 s (GPT-5-mini: 3.9 s), at no API cost per call and with conversations that never leave your machine, matches or exceeds GPT-5-mini at catching real agent mistakes (AUROC 0.771 vs 0.719) and significantly beats GPT-5-nano (0.619) and the length shortcut (0.675). On the 363 human-reviewed real test calls the model has AUROC 0.771 (0.720-0.818). Recall is 0.49 at the default threshold (20% of correct calls flagged), 0.33 at 10% false alarms and 0.23 at 5%, so it is best used to prioritize calls for review.
 
 ## Model details
 
@@ -56,7 +56,7 @@ A 149M-parameter classifier that reads a conversation between a user and a custo
 **Intended:** a pre-execution check on tool calls proposed by an LLM agent in **customer-service workflows of the kind in τ²-bench (retail orders, airline reservations, telecom lines)**: score the call, and route high scores to a human reviewer, a second model or a retry with the model's reasons in mind. It detects seven kinds of mistakes: wrong argument value, stale state (a value the user has since changed), wrong tool, repeated call, failure to propagate a tool result, ignored tool error, and policy violation (D-024, [`docs/labeling_guide.md`](https://github.com/Shalini-Srivastavaaa/toolcall-verifier/blob/main/docs/labeling_guide.md)).
 
 **Out of scope:**
-- Automatically blocking or approving calls with real consequences without a human in the loop. At the strict setting it misses two errors in three (recall 0.33 at 10% false alarms).
+- Automatically blocking or approving calls with real consequences without a human in the loop.
 - Other domains, other tools or other languages. All training and test data are English τ²-bench customer-service conversations plus BFCL function-calling data; behaviour elsewhere is untested.
 - Explaining *why* a call is wrong. The model outputs a score, not a reason; the sub-reason tags of Class 7 are labeling aids, not outputs.
 - Security use (detecting malicious or injected calls); it was not trained or tested for that.
@@ -116,7 +116,7 @@ Per class, recall at 0.5 (n errors): Class 1 0.43 (30), Class 2 1.00 (4), Class 
 
 ## Known failure modes and caveats
 
-- **It misses most errors at strict settings** (recall 0.23 at 5% and 0.33 at 10% false alarms), and a GPT-5-mini judge does better at 10% false alarms and on Class 1 (wrong argument value: recall 0.77 against 0.43) and Class 3.
+- **Recall at strict thresholds is limited** (0.23 at 5% and 0.33 at 10% false alarms), and a GPT-5-mini judge does better at 10% false alarms and on Class 1 (wrong argument value: recall 0.77 against 0.43) and Class 3.
 - **Shortcuts exist in the test set that the model may use.** The test errors have longer histories than the correct calls (length alone gives AUROC 0.675), and the tool name alone gives 0.716; the model is only about 0.05 above the tool-name baseline. For `cancel_reservation` in airline, 5 of 14 correct test calls still score above 0.9 (D-029).
 - **Induced rows behave differently from natural ones.** They come from runs with another agent and user simulator; the earlier model flagged 73% of their correct calls and v3b still flags 27%. Class 7 in telecom was weaker after the v3b data (AUROC 0.708, D-029).
 - **Phrasing and format sensitivity (anecdotal; two or three probes, D-031).** A correct cancellation of a pending order scored 0.02 with an explicit confirmation of order ID and reason, 0.88 with a shorter "Yes.", and 0.9999 with a 3-character order ID; a clear policy violation (cancelling a delivered order) scored 0.015 and was not flagged. Hand-made examples are outside the training distribution.
