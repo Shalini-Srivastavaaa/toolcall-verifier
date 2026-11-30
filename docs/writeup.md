@@ -64,7 +64,7 @@ All numbers are on the 363 real test rows; intervals are 95% bootstrap intervals
 
 | scorer | AUROC overall | natural rows | induced rows | recall at 5% FA | at 10% FA | latency / cost per call |
 |---|---|---|---|---|---|---|
-| **ModernBERT v3b** (149M) | **0.771** (0.720-0.818) | 0.753 (0.699-0.807) | 0.724 (0.606-0.832) | 0.229 | 0.329 | 0.68 s median on a laptop CPU; 0.04 s/row batched on a T4; no per-call fee |
+| **ModernBERT v3b** (~150M) | **0.771** (0.720-0.818) | 0.753 (0.699-0.807) | 0.724 (0.606-0.832) | 0.229 | 0.329 | 0.68 s median on a laptop CPU; 0.04 s/row batched on a T4; no per-call fee |
 | Qwen2.5-1.5B + LoRA | 0.765 (0.714-0.814) | 0.803 (0.753-0.853) | 0.533 (0.370-0.691) | 0.106 | 0.218 | 0.22 s/row batched on a T4 |
 | *average of the two (exploratory)* | 0.780 (0.730-0.825) | 0.785 (0.733-0.838) | 0.676 (0.533-0.806) | 0.124 | 0.312 | both |
 | GPT-5-mini judge | 0.719 (0.666-0.770) | 0.695 (0.620-0.760) | 0.698 (0.567-0.820) | 0.100 | **0.471** | 3.9 s median, $0.0012 |
