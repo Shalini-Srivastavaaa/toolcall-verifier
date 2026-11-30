@@ -25,7 +25,7 @@ On the **363-row human-reviewed test set**: 170 incorrect calls (98 natural, 72 
 | tool name only (shortcut) | 0.716 (0.661-0.767) | 0.705 (0.643-0.765) | 0.579 (0.440-0.718) | 0.076 | 0.135 |
 | length only (shortcut) | 0.675 (0.620-0.730) | 0.626 (0.556-0.693) | 0.559 (0.424-0.700) | 0.212 | 0.329 |
 
-- On this 363-row test set, the difference from GPT-5-mini is within the confidence interval (paired 95% CI includes zero); a larger test set would be needed to confirm the gap. The gap to the tool-name shortcut (+0.055) has a paired interval of +0.001 to +0.108 overall and includes zero on natural rows; the gaps to GPT-5-nano (+0.151) and the length shortcut (+0.096) have intervals above zero.
+- On this 363-row test set, the paired 95% confidence interval for the difference from GPT-5-mini includes zero; a larger test set would be needed to confirm the gap. The gap to the tool-name shortcut (+0.055) has a paired interval of +0.001 to +0.108 overall and includes zero on natural rows; the gaps to GPT-5-nano (+0.151) and the length shortcut (+0.096) have intervals above zero.
 - Qwen and ModernBERT are tied overall (-0.006, paired interval -0.052 to +0.037). Qwen is ahead on natural rows (+0.049) and behind on induced rows (-0.191); both are borderline findings among many comparisons. The average of the two is exploratory and shows no demonstrated gain.
 - The Kaggle evaluation report quotes ModernBERT's interval as 0.720-0.820 (1,000 resamples); the table and chart use the 2,000-resample intervals of the paired analyses.
 - Per-class and per-domain results and the paired tests are in the [writeup](docs/writeup.md) and the [model card](docs/model_card.md).
@@ -140,7 +140,7 @@ The T4 figures are batch throughput, not single-request latency; the judge laten
 
 ## Limitations
 
-- **Small, reused test set.** 363 rows with 170 errors (98 natural): intervals are about ±0.05, the set was used to choose among model runs, and the shipped thresholds come from the same rows. On this 363-row test set, the difference from GPT-5-mini is within the confidence interval (paired 95% CI includes zero); a larger test set would be needed to confirm the gap.
+- **Small, reused test set.** 363 rows with 170 errors (98 natural): intervals are about ±0.05, the set was used to choose among model runs, and the shipped thresholds come from the same rows. On this 363-row test set, the paired 95% confidence interval for the difference from GPT-5-mini includes zero; a larger test set would be needed to confirm the gap.
 - **Recall depends on the threshold**: 0.49 at the default threshold (20% of correct calls flagged) and 0.33 at a 10% false-alarm rate (GPT-5-mini judge: 0.47). Use it to prioritize calls for review, not as the only safeguard.
 - **Shortcuts and brittleness.** Length and tool name alone give AUROC 0.675 and 0.716; induced runs have a signature the model can learn; a few hand-made probes showed scores that change with phrasing (0.02 against 0.88 for the same call) and a clear policy violation that was not flagged.
 - **One kind of agent.** Customer-service dialogue in three τ²-bench domains plus BFCL; nothing is known about other tools or domains.
